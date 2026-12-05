@@ -1,0 +1,11 @@
+# Чужие бинарники — качаются через setup.sh, в репозитории не храним
+datspike/
+netmuxd
+netmuxd.tar.gz
+*.ipa
+
+# Python venv и кэши
+anienv/
+anisette_libs.bin
+__pycache__/
+*.pyc
