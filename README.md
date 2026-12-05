@@ -53,8 +53,8 @@ checkm8 touches Apple at all (no Apple ID, no anisette, no signing). So:
 
 - **Simplest path:** any Mac + checkra1n. ~5 minutes.
 - **Linux-only:** macOS in a VM (Docker-OSX or QEMU/KVM) + pass the iPhone
-  through over USB in DFU mode + run checkra1n inside the VM. Needs VT-x/KVM
-  and enough RAM to run a macOS guest.
+  through over USB in DFU mode + run checkra1n inside the VM. Needs hardware
+  virtualization (VT-x/KVM).
 
 ## Files
 
