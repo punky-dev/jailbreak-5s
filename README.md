@@ -3,9 +3,9 @@
 Notes and tooling for jailbreaking an iPhone 5s (A7, iOS 12.5.7) from a Fedora
 Linux machine. Personal research project, for fun. Private repo.
 
-Status as of 2026-12-05: **on hold** until a RAM upgrade. Every clean path is
-currently either blocked by Apple or bottlenecked by memory. Findings below so
-none of it has to be rediscovered.
+Status as of 2026-12-05: **on hold**. The clean paths are currently blocked by
+Apple; the remaining route is a macOS VM. Findings below so none of it has to
+be rediscovered.
 
 ## Device
 
@@ -52,10 +52,9 @@ work with the Linux version". On a Mac it works in ~5 minutes. No Mac here.
 checkm8 touches Apple at all (no Apple ID, no anisette, no signing). So:
 
 - **Simplest path:** any Mac + checkra1n. ~5 minutes.
-- **This machine:** macOS in a VM (Docker-OSX or QEMU/KVM) + pass the iPhone
-  through over USB in DFU mode + run checkra1n inside the VM. The hardware is
-  fine (VT-x, KVM, disk), but there is **not enough RAM** (16 GB, already deep
-  in swap; a macOS VM needs 6–8 GB). Do this after upgrading to 32 GB.
+- **Linux-only:** macOS in a VM (Docker-OSX or QEMU/KVM) + pass the iPhone
+  through over USB in DFU mode + run checkra1n inside the VM. Needs VT-x/KVM
+  and enough RAM to run a macOS guest.
 
 ## Files
 
@@ -67,7 +66,7 @@ checkm8 touches Apple at all (no Apple ID, no anisette, no signing). So:
 - `setup.sh` — downloads the third-party binaries (AltServer, netmuxd, the
   Chimera IPA) that are intentionally kept out of the repo.
 
-## How to continue (after RAM / on a Mac)
+## How to continue (on a Mac, or via a macOS VM)
 
 1. Bring up anisette (AltServer path) or skip it entirely (checkm8).
 2. For the VM: Docker-OSX, pass the iPhone USB device through (the PID changes
